@@ -33,7 +33,7 @@ def test_singly_playlist():
         print(song)
 
     print("\nINSERT SONG")
-    song4 = Song(4, "Example Song", "Example Artist", "Example Album", 180)
+    song4 = Song(4, "Huala Endaykochish", "Ephrem Tamiru", "Endegena", 395)
     playlist.insert_song(1, song4)
     playlist.display_playlist()
 
@@ -143,7 +143,7 @@ def test_doubly_playlist():
         print(song)
 
     print("\nINSERT SONG")
-    song4 = Song(4, "Example Song", "Example Artist", "Example Album", 180)
+    song4 = Song(4, "Huala Endaykochish", "Ephrem Tamiru", "Endegena", 395)
     playlist.insert_song(1, song4)
     playlist.display_playlist()
 
@@ -188,7 +188,7 @@ def test_circular_playlist():
         print(song)
 
     print("\nINSERT SONG")
-    song4 = Song(4, "Example Song", "Example Artist", "Example Album", 180)
+    song4 = Song(4, "Huala Endaykochish", "Ephrem Tamiru", "Endegena", 395)
     playlist.insert_song(1, song4)
     playlist.display_playlist()
 
@@ -256,5 +256,8 @@ def test_circular_playlist():
     playlist.display_playlist()
 
 
-# Change this function to call the test functions for each linked list.
-test_doubly_playlist()
+if __name__ == "__main__":
+    test_singly_playlist()
+    test_doubly_playlist()
+    test_circular_playlist()
+    

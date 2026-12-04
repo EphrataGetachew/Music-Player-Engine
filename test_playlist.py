@@ -20,6 +20,31 @@ class PlaylistTestBase:
         self.song3 = Song(3, "Amsalu", "Tilahun Gessesse", "Andand Negeroch", 319)
         self.song4 = Song(4, "Example Song", "Example Artist", "Example Album", 180)
 
+    def test_song_rejects_invalid_id(self):
+
+        with self.assertRaises(ValueError):
+            Song([], "Title", "Artist", "Album", 180)
+
+        with self.assertRaises(ValueError):
+            Song(True, "Title", "Artist", "Album", 180)
+
+        with self.assertRaises(ValueError):
+            Song(1.5, "Title", "Artist", "Album", 180)
+
+    def test_song_rejects_invalid_duration(self):
+
+        with self.assertRaises(ValueError):
+            Song(1, "Title", "Artist", "Album", 0)
+
+        with self.assertRaises(ValueError):
+            Song(1, "Title", "Artist", "Album", -1)
+
+        with self.assertRaises(ValueError):
+            Song(1, "Title", "Artist", "Album", 1.5)
+
+        with self.assertRaises(ValueError):
+            Song(1, "Title", "Artist", "Album", True)
+
     def add_three_songs(self):
         self.playlist.add_song(self.song1)
         self.playlist.add_song(self.song2)
@@ -100,6 +125,19 @@ class PlaylistTestBase:
 
         self.assertEqual(self.get_song_ids(), [4, 1, 2, 3])
         self.assertIs(self.playlist.current.song, self.song1)
+        self.check_invariants()
+
+    def test_insert_at_beginning_preserves_selected_song_b(self):
+        self.add_three_songs()
+
+        self.playlist.next_song()
+        selected = self.playlist.current
+
+        self.playlist.insert_song(0, self.song4)
+
+        self.assertEqual(self.get_song_ids(), [4, 1, 2, 3])
+        self.assertIs(self.playlist.current, selected)
+        self.assertIs(self.playlist.current.song, self.song2)
         self.check_invariants()
 
     def test_insert_in_middle(self):
@@ -270,6 +308,19 @@ class PlaylistTestBase:
         self.assertIs(self.playlist.current, selected)
         self.check_invariants()
 
+    def test_reverse_playlist_preserves_selected_song_b(self):
+        self.add_three_songs()
+
+        self.playlist.next_song()
+        selected = self.playlist.current
+
+        self.playlist.reverse_playlist()
+
+        self.assertEqual(self.get_song_ids(), [3, 2, 1])
+        self.assertIs(self.playlist.current, selected)
+        self.assertIs(self.playlist.current.song, self.song2)
+        self.check_invariants()
+
     def test_empty_playlist_operations(self):
         self.assertIsNone(self.playlist.current_song())
         self.assertEqual(self.playlist.total_duration(), 0)
@@ -402,6 +453,6 @@ class TestCircularLinkedList(PlaylistTestBase, unittest.TestCase):
         self.assertEqual(self.get_song_ids(), [1, 2, 3])
         self.assertIs(self.playlist.tail.next, self.playlist.head)
 
+
 if __name__ == "__main__":
     unittest.main()
-    
