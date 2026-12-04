@@ -8,4 +8,12 @@ class Song:
         self.artist = artist
         self.album = album
         self.duration_seconds = duration_seconds
-        
+    
+    def __str__(self):
+        return (
+            f"ID: {self.song_id} | "
+            f"Title: {self.title} | "
+            f"Artist: {self.artist} | "
+            f"Album: {self.album} | "
+            f"Duration: {self.duration_seconds}s"
+        )
