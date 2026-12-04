@@ -1,4 +1,4 @@
-# Music Playlist Project
+# Music Playlist Engine
 
 This project is a Python program that uses linked-list data structures to manage songs in a playlist. It demonstrates how different types of linked lists can be implemented and used to perform playlist operations.
 
@@ -11,8 +11,7 @@ Three linked-list implementations are included:
 Each implementation supports adding, inserting, removing, searching, displaying, and reversing songs in a playlist. They also support navigation between songs and calculating the total playlist duration.
 
 ## Project Structure
-
-Music_Playlist_Project/
+Music_Playlist_Engine/
 │
 ├── song.py
 ├── singly_linked_list.py
@@ -21,6 +20,7 @@ Music_Playlist_Project/
 ├── main.py
 ├── test_playlist.py
 ├── README.md
+├── report.pdf
 └── .gitignore
 
 
@@ -38,6 +38,20 @@ Music_Playlist_Project/
 
 `python3 main.py`
 
+## Selecting a Playlist Demonstration
+
+The `main.py` file contains three demonstration functions, one for each linked-list implementation.
+
+To choose which implementation to demonstrate, change the function call at the bottom of `main.py`:
+
+- `test_singly_playlist()` – Runs the Singly Linked List demonstration.
+- `test_doubly_playlist()` – Runs the Doubly Linked List demonstration.
+- `test_circular_playlist()` – Runs the Circular Linked List demonstration.
+
+Only one function call should be active at a time. The selected demonstration can then be executed using:
+
+`python3 main.py`
+
 
 ## Running the Tests
 
@@ -45,8 +59,7 @@ To execute the automated tests, run:
 
 `python3 -m unittest discover -s . -p "test_*.py"`
 
-
-The test suite completed successfully with 88 passing tests.
+Test Results: 88 tests passed successfully.
 
 ## Key Features
 
@@ -63,4 +76,4 @@ The test suite completed successfully with 88 passing tests.
 
 ## Author
 
-Music Playlist Project – Data Structures and Algorithms Project.
+Music Playlist Engine – Data Structures and Algorithms Project.
